@@ -14,6 +14,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Sequence
 
+base_dir = Path(__file__).resolve().parent
 
 REQUIRED_COLUMNS = {
     "timestamp",
@@ -573,13 +574,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--csv",
         type=Path,
-        default=Path(__file__).with_name("data.csv"),
+        default=base_dir / "../data/processed/ride_001_clean.csv",
         help="Input CSV (default: data.csv beside this script)",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(__file__).with_name("ride_report.html"),
+        default=base_dir / "../reports/ride_report.html",
         help="Output HTML report (default: ride_report.html beside this script)",
     )
     parser.add_argument(
