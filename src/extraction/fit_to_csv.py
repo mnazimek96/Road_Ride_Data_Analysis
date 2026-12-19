@@ -96,11 +96,9 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("fit_file", type=Path, help="Input .fit activity file")
     parser.add_argument(
-        "-o",
-        "--output",
+        "output_csv",
         type=Path,
-        default=Path("../../data/staging/ride_001.csv"),
-        help="Output CSV path (default: ride_001.csv in the current directory)",
+        help="Output CSV path (for example: data/staging/ride_001.csv)",
     )
     return parser.parse_args()
 
@@ -110,17 +108,17 @@ def main() -> int:
     if not args.fit_file.is_file():
         print(f"Input FIT file not found: {args.fit_file}", file=sys.stderr)
         return 2
-    if args.fit_file.resolve() == args.output.resolve():
+    if args.fit_file.resolve() == args.output_csv.resolve():
         print("Input and output paths must be different.", file=sys.stderr)
         return 2
 
     try:
-        count = convert_fit_to_csv(args.fit_file, args.output)
+        count = convert_fit_to_csv(args.fit_file, args.output_csv)
     except (OSError, FitParseError, ValueError) as error:
         print(f"Could not convert {args.fit_file}: {error}", file=sys.stderr)
         return 1
 
-    print(f"Wrote {count:,} ride records to {args.output.resolve()}")
+    print(f"Wrote {count:,} ride records to {args.output_csv.resolve()}")
     return 0
 
 
